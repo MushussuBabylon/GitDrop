@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        The theme is a chain: Base.AppTheme (only its parent differs between day and night) <- Theme.GitDrop
+        (everything that is the same in both) <- AppTheme (what the Android version adds, see values-v27 and
+        values-v31). Colours come from colors.xml / values-night/colors.xml, so nothing here knows about night.
+    -->
+    <style name="Base.AppTheme" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.GitDrop" parent="Base.AppTheme">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/surface</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="android:colorBackgroundFloating">@color/surfaceContainerHigh</item>
+        <item name="android:windowBackground">@color/surface</item>
+
+        <!-- Text, hints, links and the unchecked / checked colours of check boxes -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/onSurfaceVariant</item>
+        <item name="android:textColorLink">@color/primary</item>
+        <item name="android:colorControlNormal">@color/onSurfaceVariant</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/ripple</item>
+
+        <!-- System bars: the colour of the page, with dark or light icons to match. Before Android 8.1 a
+             navigation bar can only carry light icons, so it stays black there (values-v27 turns it white). -->
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">@bool/is_light</item>
+
+        <item name="android:alertDialogTheme">@style/Theme.GitDrop.Dialog</item>
+    </style>
+
+    <style name="AppTheme" parent="Theme.GitDrop" />
+
+    <!-- Dialogs: RimpyDroid's 26 dp corners on a raised surface, and a soft fade-and-scale instead of the stock pop. -->
+    <style name="Base.GitDrop.Dialog" parent="android:Theme.Material.Light.Dialog.Alert" />
+
+    <style name="Theme.GitDrop.Dialog" parent="Base.GitDrop.Dialog">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:windowAnimationStyle">@style/Animation.GitDrop.Dialog</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/onSurfaceVariant</item>
+        <item name="android:colorControlNormal">@color/onSurfaceVariant</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/ripple</item>
+    </style>
+
+    <style name="Animation.GitDrop.Dialog" parent="android:Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
+    </style>
+</resources>

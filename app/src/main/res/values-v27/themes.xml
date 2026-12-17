@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8.1+: the navigation bar takes the colour of the page and gets dark (day) or light (night) icons. -->
+<resources>
+    <style name="AppTheme" parent="Theme.GitDrop">
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">@bool/is_light</item>
+    </style>
+</resources>

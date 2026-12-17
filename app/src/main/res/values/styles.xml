@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Building blocks of the screens. They mirror what RimpyDroid draws with Material 3: titles and labels in the
+    medium weight, buttons as pills, framed panels, outlined fields, 10 dp chips.
+
+    Every text style reads from the first letter and sits at the START edge. That is what makes Arabic and
+    Persian right: a Latin repository name in a right-to-left screen stays left-to-right but is still anchored at
+    the right edge, instead of jumping to the left (textDirection=firstStrong + textAlignment=viewStart).
+    A view that must be centred says so itself with android:textAlignment="center".
+-->
+<resources>
+
+    <!-- ===== Text ===== -->
+    <!-- parent="" : a dotted name would otherwise inherit from a style called "GitDrop", which does not exist -->
+    <style name="GitDrop.Text" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textDirection">firstStrong</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <!-- Title of a screen, in the top bar (titleLarge: 21 sp, semi-bold) -->
+    <style name="GitDrop.Text.Title">
+        <item name="android:textSize">21sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- The app name on the first screen -->
+    <style name="GitDrop.Text.Headline">
+        <item name="android:textSize">30sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+
+    <!-- "Step 1" above a block: the accent colour -->
+    <style name="GitDrop.Text.Eyebrow">
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Heading of a card -->
+    <style name="GitDrop.Text.Label">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="GitDrop.Text.Body">
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="GitDrop.Text.Secondary">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="GitDrop.Text.Small">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="GitDrop.Text.Error">
+        <item name="android:textColor">@color/error</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <!-- A label in a tonal pill, such as the destination on screen 3 -->
+    <style name="GitDrop.Text.Pill">
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:textColor">@color/onSecondaryContainer</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <!-- NEW / CHANGED / SAME at the end of a file row; the colour is set in code -->
+    <style name="GitDrop.Text.Badge">
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <!-- A filter chip (10 dp corners); the selected one takes the secondary container -->
+    <style name="GitDrop.Text.Chip">
+        <item name="android:background">@drawable/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <!-- ===== Buttons: all pills, no capitals, no lift on press (the press is animated in code, see Motion) ===== -->
+    <style name="GitDrop.Button" parent="android:Widget.Material.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+
+    <!-- The main action of a screen: filled with the accent -->
+    <style name="GitDrop.Button.Primary">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">@color/btn_primary_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- A second action: outlined -->
+    <style name="GitDrop.Button.Outlined">
+        <item name="android:background">@drawable/btn_outlined</item>
+        <item name="android:textColor">@color/btn_secondary_text</item>
+    </style>
+
+    <!-- A small action inside a card: text only -->
+    <style name="GitDrop.Button.Text" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/btn_text</item>
+        <item name="android:textColor">@color/btn_secondary_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+
+    <!-- A destructive action in text form (Stop) -->
+    <style name="GitDrop.Button.Text.Danger">
+        <item name="android:textColor">@color/error</item>
+    </style>
+
+    <!-- ===== Fields ===== -->
+    <style name="GitDrop.EditText" parent="android:Widget.Material.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/onSurfaceVariant</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textDirection">firstStrong</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="GitDrop.Spinner" parent="android:Widget.Material.Spinner">
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+        <item name="android:dropDownWidth">match_parent</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+    <!-- The text of the chosen item inside the spinner, and of the items in its list -->
+    <style name="GitDrop.Text.SpinnerItem">
+        <item name="android:textSize">16sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="GitDrop.ProgressBar.Horizontal" parent="android:Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressTint">@color/primary</item>
+        <item name="android:progressBackgroundTint">@color/surfaceContainerHighest</item>
+        <item name="android:indeterminateTint">@color/primary</item>
+    </style>
+</resources>

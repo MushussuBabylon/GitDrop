@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Night: only the parents change. Everything else (colours included) is shared, see values/themes.xml. -->
+<resources>
+    <style name="Base.AppTheme" parent="android:Theme.Material.NoActionBar" />
+
+    <style name="Base.GitDrop.Dialog" parent="android:Theme.Material.Dialog.Alert" />
+</resources>

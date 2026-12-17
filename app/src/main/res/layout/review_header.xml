@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of the review list: summary, warnings and filters. It scrolls away together with the files. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/reviewSummary"
+            style="@style/GitDrop.Text.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/reviewCounts"
+            style="@style/GitDrop.Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/reviewNotes"
+            style="@style/GitDrop.Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/reviewSecretBanner"
+        style="@style/GitDrop.Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_banner_danger"
+        android:padding="14dp"
+        android:textColor="@color/onErrorContainer"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/reviewIdentityBanner"
+        style="@style/GitDrop.Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_banner_warn"
+        android:padding="14dp"
+        android:textColor="@color/warnText"
+        android:visibility="gone" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/filterAll"
+                style="@style/GitDrop.Text.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/filterNew"
+                style="@style/GitDrop.Text.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/filterChanged"
+                style="@style/GitDrop.Text.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/filterFlagged"
+                style="@style/GitDrop.Text.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/reviewSelectAll"
+            style="@style/GitDrop.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/select_all" />
+
+        <Button
+            android:id="@+id/reviewSelectNone"
+            style="@style/GitDrop.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/select_none" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/reviewEmpty"
+        style="@style/GitDrop.Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="@string/review_empty_filter"
+        android:visibility="gone" />
+</LinearLayout>

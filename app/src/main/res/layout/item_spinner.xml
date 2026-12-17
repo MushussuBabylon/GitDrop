@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The chosen item shown inside a spinner. The end padding keeps the text clear of the arrow. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/GitDrop.Text.SpinnerItem"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="16dp"
+    android:paddingEnd="48dp" />

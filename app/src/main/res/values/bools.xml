@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- True in the light theme: the system bars get dark icons. values-night/bools.xml turns it off. -->
+    <bool name="is_light">true</bool>
+</resources>

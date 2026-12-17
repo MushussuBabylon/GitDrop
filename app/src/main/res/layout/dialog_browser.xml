@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Body of the two folder pickers: the folder on this phone and the destination folder in the repository. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp">
+
+    <!-- A path is data, not a sentence: it reads from its first letter and ends with "…" on its start side. -->
+    <TextView
+        android:id="@+id/browserPath"
+        style="@style/GitDrop.Text.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="start"
+        android:maxLines="1" />
+
+    <Button
+        android:id="@+id/browserUp"
+        style="@style/GitDrop.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="@string/up_one_level"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/browserSelectRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/browserAll"
+            style="@style/GitDrop.Button.Text"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="@string/select_all" />
+
+        <Button
+            android:id="@+id/browserNone"
+            style="@style/GitDrop.Button.Text"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="@string/select_none" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/browserProgress"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:indeterminateTint="@color/primary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/browserMessage"
+        style="@style/GitDrop.Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/browserList"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:divider="@color/outlineVariant"
+        android:dividerHeight="1dp" />
+</LinearLayout>

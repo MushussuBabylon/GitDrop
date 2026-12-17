@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: the system splash screen shows the app icon on the colour of the page instead of the old navy. -->
+<resources>
+    <style name="AppTheme" parent="Theme.GitDrop">
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">@bool/is_light</item>
+        <item name="android:windowSplashScreenBackground">@color/surface</item>
+    </style>
+</resources>

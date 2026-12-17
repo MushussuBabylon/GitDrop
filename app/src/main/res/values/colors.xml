@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The look of RimpyDroid: white and black surfaces in neutral greys, one accent colour for everything that
+    can be tapped, black or white text on every container. The accent is GitDrop's blue from the logo, made
+    readable the way RimpyDroid's ThemeColors does it (contrast of at least 5.7 on white and 6.5 on black),
+    so this light set is paired with values-night/colors.xml for the dark one.
+-->
+<resources>
+    <!-- Accent -->
+    <color name="primary">#0A60C8</color>
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="primaryContainer">#DDE9F7</color>
+    <color name="onPrimaryContainer">#000000</color>
+    <color name="secondaryContainer">#E6EFFA</color>
+    <color name="onSecondaryContainer">#000000</color>
+
+    <!-- Surfaces and text -->
+    <color name="surface">#FFFFFF</color>
+    <color name="onSurface">#111111</color>
+    <color name="onSurfaceVariant">#454545</color>
+    <color name="surfaceContainerLow">#F8F8F8</color>
+    <color name="surfaceContainer">#F3F3F3</color>
+    <color name="surfaceContainerHigh">#EDEDED</color>
+    <color name="surfaceContainerHighest">#E6E6E6</color>
+    <color name="outline">#767676</color>
+    <color name="outlineVariant">#D0D0D0</color>
+
+    <!-- Status colours (every text/background pair keeps the contrast WCAG AA asks for) -->
+    <color name="error">#B3261E</color>
+    <color name="onError">#FFFFFF</color>
+    <color name="errorContainer">#FFDAD6</color>
+    <color name="onErrorContainer">#410002</color>
+    <color name="success">#1B6E2B</color>
+    <color name="warnText">#8A5200</color>
+    <color name="warnContainer">#FFF4E0</color>
+
+    <!-- Touch feedback and disabled controls: the text colour at 12 % and 38 % -->
+    <color name="ripple">#1F111111</color>
+    <color name="ripplePrimary">#1F0A60C8</color>
+    <color name="rippleOnPrimary">#33FFFFFF</color>
+    <color name="disabledContainer">#1F111111</color>
+    <color name="disabledContent">#61111111</color>
+</resources>
